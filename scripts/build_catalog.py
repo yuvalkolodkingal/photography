@@ -225,7 +225,6 @@ def main():
             d.rmdir()
     catalog_path.parent.mkdir(parents=True, exist_ok=True)
     catalog_path.write_text(json.dumps({"author": AUTHOR, "count": len(photos), "photos": photos}, indent=2, default=str) + "\n")
-    (ROOT / "data.js").write_text("const CATALOG=" + json.dumps(photos, default=str) + ";\n")
     write_indexes(photos)
     print(f"{len(photos)} photos")
 

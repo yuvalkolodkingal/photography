@@ -1,0 +1,169 @@
+media:
+  - name: photos
+    label: Photos
+    input: photos
+    output: photos
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+content:
+  - name: photos
+    label: Photos
+    type: collection
+    path: content/photos
+    format: json
+    filename: '{primary}.json'
+    create:
+      label: Add a photo
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+      search: [title, description, subject]
+    fields:
+      - name: image
+        label: Photo
+        type: image
+        required: true
+        description: Upload the full-size file. Smaller versions for the site are made automatically.
+        options:
+          media: photos
+          path: photos/uploads
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        description: One sentence about the photo. Also used as the text for screen readers.
+      - name: category
+        label: Category
+        type: reference
+        required: true
+        options:
+          collection: categories
+          label: '{fields.name}'
+          search: name
+      - name: subject
+        label: Subject
+        type: string
+        description: Optional, like geese, ducks or sunset. Geese are counted on the home page.
+      - name: date
+        label: Date taken
+        type: date
+        description: Leave empty to use the date saved by the camera. Undated photos go under 2025.
+      - name: camera
+        label: Camera
+        type: string
+        description: Leave empty to use the camera saved in the photo. Fill it in for phone photos or edited files that lost it.
+
+  - name: categories
+    label: Categories
+    type: collection
+    path: content/categories
+    format: json
+    filename: '{primary}.json'
+    create:
+      label: Add a category
+    view:
+      fields: [name, order]
+      primary: name
+      sort: [order, name]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: cover
+        label: Cover photo
+        type: reference
+        options:
+          collection: photos
+          label: '{fields.title}'
+          search: title
+      - name: order
+        label: Order
+        type: number
+        description: Lower numbers come first on the home page and in the gallery.
+
+  - name: home
+    label: Home page
+    type: file
+    path: content/home.json
+    format: json
+    fields:
+      - name: hero_photo
+        label: Top photo
+        type: reference
+        options:
+          collection: photos
+          label: '{fields.title}'
+          search: title
+      - name: hero_alt
+        label: Top photo description
+        type: string
+        description: Read aloud by screen readers.
+      - name: hero_eyebrow
+        label: Small line above the heading
+        type: string
+      - name: hero_heading
+        label: Heading
+        type: string
+      - name: hero_text
+        label: Text under the heading
+        type: text
+      - name: hero_caption
+        label: Camera line on the top photo
+        type: string
+      - name: selected
+        label: Selected work
+        type: reference
+        description: In order. They are laid out in rows of two, three, two, and so on.
+        options:
+          collection: photos
+          label: '{fields.title}'
+          search: title
+          multiple: true
+      - name: feature_photo
+        label: Featured photo
+        type: reference
+        options:
+          collection: photos
+          label: '{fields.title}'
+          search: title
+      - name: feature_heading
+        label: Featured photo heading
+        type: string
+      - name: feature_text
+        label: Featured photo text
+        type: text
+      - name: feature_caption
+        label: Featured photo camera line
+        type: string
+      - name: categories_note
+        label: Line next to Categories
+        type: string
+      - name: about
+        label: About text
+        type: text
+        list: true
+        description: One sentence per item.
+      - name: contact_note
+        label: Line next to Get in touch
+        type: string
+      - name: details
+        label: Gear and details
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+          - name: value
+            type: string
