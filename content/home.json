@@ -1,0 +1,56 @@
+{
+  "hero_photo": "content/photos/2026-11-13_geese_0422.json",
+  "hero_alt": "An Egyptian goose in profile against blurred green grass",
+  "hero_eyebrow": "Photography by Yuval Kolodkin-Gal",
+  "hero_heading": "Mostly geese.",
+  "hero_text": "Also birds that aren't geese, flowers, and the occasional sunset.",
+  "hero_caption": "Egyptian goose · 150mm · f/7.1 · 1/125 · ISO 100",
+  "selected": [
+    "content/photos/2026-11-13_birds_0455.json",
+    "content/photos/2026-11-13_flowers-plants_0372.json",
+    "content/photos/hoopoe-in-the-grass.json",
+    "content/photos/2026-11-13_birds_0298.json",
+    "content/photos/2026-11-13_flowers-plants_0291.json",
+    "content/photos/quiet-water.json",
+    "content/photos/2026-11-13_ducks_0553.json"
+  ],
+  "feature_photo": "content/photos/2026-11-13_sunset_0623.json",
+  "feature_heading": "The sun, leaving.",
+  "feature_text": "13 November 2026, 16:40. Photographed at 150mm, from a safe distance.",
+  "feature_caption": "Canon EOS R50 · 150mm · f/9 · 1/250 · ISO 100",
+  "categories_note": "Six of them. One is doing most of the work.",
+  "about": [
+    "I'm Yuval, a photographer based in Israel.",
+    "I photograph whatever turns up at the park, which so far is mostly geese.",
+    "I started on a PowerShot and a phone, and moved to a Canon EOS R50 in November 2026.",
+    "After dark I photograph the moon and stars, then stack the frames in Sequator.",
+    "The rest of the time I build software, including the editor these photos pass through."
+  ],
+  "contact_note": "Prints, licensing, or anything else. Please ask before reusing.",
+  "details": [
+    {
+      "label": "Camera",
+      "value": "Canon EOS R50"
+    },
+    {
+      "label": "Lens",
+      "value": "RF-S 18-150mm F3.5-6.3 IS STM"
+    },
+    {
+      "label": "Before that",
+      "value": "Canon PowerShot SX270 HS, a phone"
+    },
+    {
+      "label": "Files",
+      "value": "CR3 raw and JPEG"
+    },
+    {
+      "label": "Night work",
+      "value": "Stacked in Sequator"
+    },
+    {
+      "label": "Active",
+      "value": "2024 to present"
+    }
+  ]
+}

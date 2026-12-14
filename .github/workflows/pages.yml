@@ -22,11 +22,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build site
         run: |
-          mkdir -p _site
-          cp -r index.html gallery.html assets data.js .nojekyll previews photos by-camera by-category by-resolution by-year _site/
-          cp -r metadata _site/
+          pip install pillow
+          python scripts/build_site.py --out _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

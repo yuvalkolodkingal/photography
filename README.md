@@ -2,7 +2,25 @@
 
 Original photographs by **Yuval Kolodkin-Gal**. All rights reserved. See [COPYRIGHT](COPYRIGHT).
 
-The site is [`index.html`](index.html) (selected work, categories, about) and [`gallery.html`](gallery.html) (every photo, newest first, filterable by category). Styles and scripts live in `assets/`. Photo names and the six site categories are set at the top of `assets/site.js`, so rebuilding the catalog doesn't touch them.
+The site is [`index.html`](index.html) (selected work, categories, about) and [`gallery.html`](gallery.html) (every photo, newest first, filterable by category). Styles and scripts live in `assets/`.
+
+## Editing
+
+Photos, categories and the home page text live in `content/` and are edited with [Pages CMS](https://app.pagescms.org) (sign in with GitHub, open this repository). The editor's setup is in [`.pages.yml`](.pages.yml).
+
+```
+content/photos/<slug>.json       one file per photo: image, title, description, category, date
+content/categories/<id>.json     site categories: name, cover photo, order
+content/home.json                home page text, selected work, featured photo
+photos/uploads/                  photos added through the editor
+```
+
+Every push to `main` runs `scripts/build_site.py`, which makes the large and preview images for new uploads, reads camera details from the files, and publishes the site. To build it locally:
+
+```
+pip install pillow
+python scripts/build_site.py      # writes _site/
+```
 
 ## Browse
 

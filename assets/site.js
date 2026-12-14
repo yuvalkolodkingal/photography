@@ -6,80 +6,16 @@
   const CONTACT = "https://github.com/yuvalkolodkingal";
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Fourteen catalog subjects folded into six.
-  const CATEGORIES = [
-    { id: "birds", name: "Birds", from: ["birds", "geese", "ducks"], cover: "2026-11-13_birds_0331" },
-    { id: "flowers", name: "Flowers & plants", from: ["flowers-plants", "nature-details"], cover: "violet-water" },
-    { id: "parks", name: "Parks & water", from: ["landscape", "water-fountain"], cover: "2026-11-13_landscape_0513" },
-    { id: "sky", name: "Sky & light", from: ["sunset", "night", "sky"], cover: "rose-city" },
-    { id: "pets", name: "Cats & dogs", from: ["cats", "dog"], cover: "2026-11-12_cats_0202" },
-    { id: "small", name: "Small things", from: ["insects", "sea-life"], cover: "butterfly-in-gold" },
-  ];
-  const CAT_OF = {};
-  CATEGORIES.forEach((c) => c.from.forEach((f) => (CAT_OF[f] = c)));
-
-  // The camera files only have frame numbers, so they get names here.
-  const TITLES = {
-    "2026-11-13_birds_0285": "Crow in the branches",
-    "2026-11-13_birds_0298": "Myna, twice",
-    "2026-11-13_birds_0302": "Myna, drinking",
-    "2026-11-13_birds_0305": "Crow, half hidden",
-    "2026-11-13_birds_0330": "Hoopoe behind the fence",
-    "2026-11-13_birds_0331": "Hoopoe on the lawn",
-    "2026-11-13_birds_0339": "Somewhere in this tree",
-    "2026-11-13_birds_0455": "Hooded crow",
-    "2026-11-13_birds_0460": "Crow on the grass",
-    "2026-11-13_birds_0589": "Parakeets, mid-argument",
-    "2026-11-12_dog_0213": "White dog, very pleased",
-    "2026-11-13_dog_0321": "Shepherd on the bridge",
-    "2026-11-13_dog_0323": "Shepherd, walking",
-    "2026-11-13_dog_0326": "Shepherd, waiting",
-    "2026-11-12_cats_0187": "Cat on the track",
-    "2026-11-12_cats_0200": "Cat and the stump",
-    "2026-11-12_cats_0202": "Cat by the fence",
-    "2026-11-12_cats_0204": "Cat, looking away",
-    "2026-11-12_flowers-plants_0199": "Purple spike",
-    "2026-11-13_flowers-plants_0290": "Lily pads and reeds",
-    "2026-11-13_flowers-plants_0291": "Lily pads",
-    "2026-11-13_flowers-plants_0361": "Dark stem",
-    "2026-11-13_flowers-plants_0368": "Single stem",
-    "2026-11-13_flowers-plants_0371": "Another single stem",
-    "2026-11-13_flowers-plants_0372": "A pink one",
-    "2026-11-13_flowers-plants_0382": "Dark lily pads",
-    "2026-11-13_flowers-plants_0403": "New leaves",
-    "2026-11-12_landscape_0088": "Benches, late light",
-    "2026-11-13_landscape_0389": "Young tree",
-    "2026-11-13_landscape_0393": "Branches against blue",
-    "2026-11-13_landscape_0452": "Overgrown bridge",
-    "2026-11-13_landscape_0491": "Pond edge",
-    "2026-11-13_landscape_0513": "Pond, with duck",
-    "2026-11-13_landscape_0515": "Pond, duck, small person",
-    "2026-11-12_night_0236": "Moon over the lights",
-    "2026-11-13_ducks_0482": "Mallards on the pond",
-    "2026-11-13_ducks_0553": "Two ducks",
-    "2026-11-13_geese_0410": "Goose, grazing",
-    "2026-11-13_geese_0417": "Goose on the lawn",
-    "2026-11-13_geese_0420": "Goose, staring",
-    "2026-11-13_geese_0422": "Egyptian goose, profile",
-    "2026-11-13_geese_0424": "Goose, preening",
-    "2026-11-13_geese_0427": "Goose, still staring",
-    "2026-11-13_geese_0596": "Goose leaving the water",
-    "2026-11-13_geese_0597": "Goose, tidying up",
-    "2026-11-13_geese_0611": "Goose in the clover",
-    "2026-11-13_geese_0612": "Two geese, grazing",
-    "2026-11-13_geese_0617": "Goose, mid-step",
-    "2026-11-13_geese_0618": "Goose, next step",
-    "2026-11-13_geese_0622": "Goose, leaving",
-    "2026-11-13_sunset_0623": "The sun, leaving",
-    "2026-11-13_sunset_0636": "Just after",
-    "2026-11-13_water-fountain_0314": "Fountain",
-  };
+  // Categories, selected work and the featured photo come from the content folder.
+  const SITE = typeof SITE_DATA !== "undefined" ? SITE_DATA : { categories: [], selected: [], feature: "" };
+  const CATEGORIES = SITE.categories;
+  const CAT_BY_ID = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
 
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-  const title = (p) => TITLES[p.slug] || p.title.charAt(0) + p.title.slice(1).toLowerCase();
+  const title = (p) => p.title;
   const ratio = (p) => p.width / p.height;
-  const catOf = (p) => CAT_OF[p.category] || CATEGORIES[0];
+  const catOf = (p) => CAT_BY_ID[p.group] || CATEGORIES[0];
   // Undated photos are filed under 2025 for now.
   const year = (p) => (p.date === "unknown" ? "2025" : p.date.slice(0, 4));
 
@@ -104,11 +40,29 @@
     return [`${Math.round(e.focal_mm)}mm`, `f/${e.f_number}`, shutter(e.exposure)].join(" · ");
   }
 
+  // Gallery sections: each shoot day with four or more photos gets its own
+  // heading, and the rest of the photos are grouped by year.
+  const DAYS = (() => {
+    const count = {};
+    PHOTOS.filter((p) => p.date !== "unknown").forEach((p) => (count[p.date] = (count[p.date] || 0) + 1));
+    const big = new Set(Object.keys(count).filter((d) => count[d] >= 4));
+    const rest = {};
+    Object.keys(count).filter((d) => !big.has(d)).forEach((d) => {
+      const y = d.slice(0, 4);
+      const days = [...big].filter((b) => b.startsWith(y)).sort();
+      if (!days.length) return;
+      rest[y] = rest[y] === "More from" || d > days[0] ? "More from" : "Earlier in";
+    });
+    return { big, rest };
+  })();
+
   function group(p) {
-    if (p.date === "2026-11-13") return "13 November 2026";
-    if (p.date === "2026-11-12") return "12 November 2026";
+    if (DAYS.big.has(p.date)) {
+      const [y, m, d] = p.date.split("-").map(Number);
+      return `${d} ${MONTHS[m - 1]} ${y}`;
+    }
     const y = year(p);
-    return y === "2026" ? "Earlier in 2026" : y;
+    return DAYS.rest[y] ? `${DAYS.rest[y]} ${y}` : y;
   }
 
   function sortKey(p) {
@@ -607,12 +561,10 @@
 
   /* ---------------- home ---------------- */
 
-  const SELECTED = [
-    ["2026-11-13_birds_0455", "2026-11-13_flowers-plants_0372"],
-    ["hoopoe-in-the-grass", "2026-11-13_birds_0298", "2026-11-13_flowers-plants_0291"],
-    ["quiet-water", "2026-11-13_ducks_0553"],
-  ];
-  const FEATURE = "2026-11-13_sunset_0623";
+  // Selected work is laid out in rows of two, three, two, and so on.
+  const SELECTED = [];
+  for (let i = 0, n = 2; i < SITE.selected.length; i += n, n = n === 2 ? 3 : 2) SELECTED.push(SITE.selected.slice(i, i + n));
+  const FEATURE = SITE.feature;
 
   function home() {
     const geese = PHOTOS.filter((p) => p.category === "geese").length;
@@ -656,7 +608,8 @@
 
     const cats = document.getElementById("cats");
     if (cats) {
-      const rows = [CATEGORIES.slice(0, 3), CATEGORIES.slice(3)];
+      const rows = [];
+      for (let i = 0; i < CATEGORIES.length; i += 3) rows.push(CATEGORIES.slice(i, i + 3));
       cats.replaceChildren(
         ...rows.map((row) => {
           const r = el("div", { class: "row" });
@@ -678,8 +631,6 @@
   }
 
   /* ---------------- gallery ---------------- */
-
-  const ORDER = ["13 November 2026", "12 November 2026", "Earlier in 2026", "2025", "2024"];
 
   function gallery() {
     const bar = document.getElementById("filters");
@@ -716,7 +667,13 @@
       sub.textContent = `${shown.length} photograph${shown.length === 1 ? "" : "s"}, newest first.`;
       document.title = `${cat ? cat.name : "Gallery"} · Yuval Kolodkin-Gal`;
 
-      const sections = ORDER.map((name) => ({ name, items: shown.filter((p) => group(p) === name) })).filter((s) => s.items.length);
+      const sections = [];
+      shown.forEach((p) => {
+        const name = group(p);
+        const last = sections.find((s) => s.name === name);
+        if (last) last.items.push(p);
+        else sections.push({ name, items: [p] });
+      });
       out.classList.remove("swap");
       void out.offsetWidth;
       out.classList.add("swap");

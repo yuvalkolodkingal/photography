@@ -31,21 +31,21 @@
 <main id="main">
   <header class="hero">
     <div class="hero-photo">
-      <img src="previews/2026-11-13_geese_0422.jpg"
+      <img data-cms-photo="hero" src="previews/2026-11-13_geese_0422.jpg"
            srcset="previews/2026-11-13_geese_0422.jpg 1200w, photos/canon-eos-r50/2026/2026-11-13_geese_0422.jpg 3840w"
            sizes="100vw" width="3840" height="2560"
            alt="An Egyptian goose in profile against blurred green grass" fetchpriority="high">
     </div>
     <div class="hero-shade"></div>
     <div class="hero-text">
-      <span class="eyebrow rise">Photography by Yuval Kolodkin-Gal</span>
-      <h1 class="h1 rise d1">Mostly geese.</h1>
-      <p class="lede rise d2">Also birds that aren't geese, flowers, and the occasional sunset.</p>
+      <span class="eyebrow rise" data-cms="hero_eyebrow">Photography by Yuval Kolodkin-Gal</span>
+      <h1 class="h1 rise d1" data-cms="hero_heading">Mostly geese.</h1>
+      <p class="lede rise d2" data-cms="hero_text">Also birds that aren't geese, flowers, and the occasional sunset.</p>
       <div class="hero-actions rise d3">
         <a class="btn primary press" href="gallery.html">Open the gallery</a>
         <a class="btn glass press" href="#categories">Browse categories</a>
       </div>
-      <span class="mono hero-exif rise d3">Egyptian goose · 150mm · f/7.1 · 1/125 · ISO 100</span>
+      <span class="mono hero-exif rise d3" data-cms="hero_caption">Egyptian goose · 150mm · f/7.1 · 1/125 · ISO 100</span>
     </div>
   </header>
 
@@ -60,16 +60,16 @@
   </section>
 
   <section class="section feature" aria-labelledby="feature-title">
-    <h2 class="h2" id="feature-title" data-reveal>The sun, leaving.</h2>
-    <p data-reveal>13 November 2026, 16:40. Photographed at 150mm, from a safe distance.</p>
+    <h2 class="h2" id="feature-title" data-reveal data-cms="feature_heading">The sun, leaving.</h2>
+    <p data-reveal data-cms="feature_text">13 November 2026, 16:40. Photographed at 150mm, from a safe distance.</p>
     <div id="feature-photo" style="width:100%"></div>
-    <span class="mono muted">Canon EOS R50 · 150mm · f/9 · 1/250 · ISO 100</span>
+    <span class="mono muted" data-cms="feature_caption">Canon EOS R50 · 150mm · f/9 · 1/250 · ISO 100</span>
   </section>
 
   <section class="section cats" id="categories" aria-labelledby="cats-title">
     <div class="section-head">
       <h2 class="h2" id="cats-title">Categories</h2>
-      <span class="muted">Six of them. One is doing most of the work.</span>
+      <span class="muted" data-cms="categories_note">Six of them. One is doing most of the work.</span>
     </div>
     <div class="rows" id="cats"></div>
   </section>
@@ -77,7 +77,7 @@
   <section class="about" id="about" aria-labelledby="about-title">
     <div class="about-main">
       <h2 class="h2" id="about-title">About</h2>
-      <p class="bio" data-reveal>
+      <p class="bio" data-reveal data-cms="about">
         <span>I'm Yuval, a photographer based in Israel.</span>
         <span>I photograph whatever turns up at the park, which so far is mostly geese.</span>
         <span>I started on a PowerShot and a phone, and moved to a Canon EOS R50 in November 2026.</span>
@@ -86,10 +86,10 @@
       </p>
       <div class="contact">
         <a class="btn accent press" href="https://github.com/yuvalkolodkingal" target="_blank" rel="noopener">Get in touch</a>
-        <span>Prints, licensing, or anything else. Please ask before reusing.</span>
+        <span data-cms="contact_note">Prints, licensing, or anything else. Please ask before reusing.</span>
       </div>
     </div>
-    <dl class="specs" data-reveal>
+    <dl class="specs" data-reveal data-cms="details">
       <div><dt>Camera</dt><dd>Canon EOS R50</dd></div>
       <div><dt>Lens</dt><dd>RF-S 18-150mm F3.5-6.3 IS STM</dd></div>
       <div><dt>Before that</dt><dd>Canon PowerShot SX270 HS, a phone</dd></div>
